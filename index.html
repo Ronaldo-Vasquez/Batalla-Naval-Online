@@ -1,0 +1,269 @@
+
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batalla Naval Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<main class="app">
+
+  <!-- PANEL LATERAL -->
+
+  <section class="panel">
+
+    <div class="header">
+      <div>
+        <h1 class="title">⚓ Batalla Naval Online</h1>
+        <p class="subtitle">2 jugadores por Internet — PeerJS</p>
+      </div>
+    </div>
+
+    <!-- LOBBY -->
+
+    <div id="lobby" class="card">
+
+      <div class="field">
+        <label for="name">Tu nombre</label>
+        <input
+          id="name"
+          type="text"
+          maxlength="32"
+          placeholder="Ej: Ronaldo"
+        >
+      </div>
+
+      <div class="row">
+
+        <button id="btnCreate" class="btn">
+          Crear sala
+        </button>
+
+        <div class="field inline">
+
+          <input
+            id="roomCode"
+            type="text"
+            placeholder="Código de sala"
+          >
+
+          <button id="btnJoin" class="btn secondary">
+            Unirse
+          </button>
+
+        </div>
+
+      </div>
+
+      <p class="mini">
+        Crea una sala y comparte el código con tu rival.
+      </p>
+
+    </div>
+
+    <!-- INFORMACIÓN DE SALA -->
+
+    <div id="roomInfo" class="card hidden">
+
+      <div class="room-top">
+
+        <div>
+          <b>Sala:</b>
+          <span id="roomId">—</span>
+
+          <button id="btnCopy" class="btn micro">
+            Copiar
+          </button>
+        </div>
+
+        <button id="btnLeave" class="btn danger micro">
+          Salir
+        </button>
+
+      </div>
+
+      <div id="players" class="players"></div>
+
+    </div>
+
+    <!-- MARCADOR -->
+
+    <div id="scoreBox" class="score card hidden">
+
+      <div>
+        <b>Tus barcos</b>
+        <span id="myShips">5</span>
+      </div>
+
+      <div>
+        <b>Barcos enemigos</b>
+        <span id="enemyShips">5</span>
+      </div>
+
+    </div>
+
+    <div id="status" class="status">
+      Crea o únete a una sala para comenzar.
+    </div>
+
+  </section>
+
+  <!-- JUEGO -->
+
+  <section id="game" class="game card hidden">
+
+    <!-- COLOCACIÓN -->
+
+    <div id="placementPanel">
+
+      <h2>🚢 Coloca tu flota</h2>
+
+      <p class="mini">
+        Selecciona un barco, elige su orientación con «Rotar» y haz clic en una casilla del tablero.
+        La colocación aleatoria es opcional.
+      </p>
+
+      <div class="placement-controls">
+
+        <button id="btnRotate" class="btn">
+          🔄 Rotar
+        </button>
+
+        <button id="btnRandom" class="btn secondary">
+          🎲 Aleatorio
+        </button>
+
+      </div>
+
+      <div id="fleetList" class="fleet-list" aria-label="Barcos disponibles"></div>
+
+      <!-- ELECCIÓN DEL JUGADOR INICIAL -->
+
+      <div id="startPlayerPanel" class="start-player-panel">
+
+        <h3>🎯 ¿Quién comienza?</h3>
+
+        <div class="start-player-options">
+
+          <label class="start-option">
+
+            <input
+              type="radio"
+              name="startingPlayer"
+              value="host"
+              checked
+            >
+
+            <span>⚓ Yo comienzo</span>
+
+          </label>
+
+          <label class="start-option">
+
+            <input
+              type="radio"
+              name="startingPlayer"
+              value="guest"
+            >
+
+            <span>🎯 Mi rival comienza</span>
+
+          </label>
+
+        </div>
+
+        <p class="mini">
+          Solo el anfitrión puede elegir quién comienza.
+        </p>
+
+      </div>
+
+      <!-- TABLERO DE COLOCACIÓN -->
+
+      <div class="placement-board">
+
+        <div class="board-container">
+
+          <h2>🛡️ Tu flota</h2>
+
+          <div
+            id="myGrid"
+            class="grid"
+            aria-label="Tablero para colocar barcos"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TABLEROS DE BATALLA -->
+
+    <div id="boards" class="boards hidden">
+
+      <div class="board-container">
+
+        <h2>🛡️ Tu flota</h2>
+
+        <div
+          id="myGridGame"
+          class="grid"
+          aria-label="Tu tablero"
+        ></div>
+
+      </div>
+
+      <div class="board-container">
+
+        <h2>🎯 Tablero enemigo</h2>
+
+        <div
+          id="enemyGrid"
+          class="grid enemy-grid"
+          aria-label="Tablero enemigo"
+        ></div>
+
+      </div>
+
+    </div>
+
+    <!-- ACCIONES -->
+
+    <div class="actions">
+
+      <button
+        id="btnReady"
+        class="btn ready-btn"
+        disabled
+      >
+        🚢 Confirmar posición
+      </button>
+
+      <button
+        id="btnRematch"
+        class="btn"
+        disabled
+      >
+        🔄 Nueva partida
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- PEERJS -->
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+<script src="client.js"></script>
+
+</body>
+</html>
